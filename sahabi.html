@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الصحابي | توحيد</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f5e6c8;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23e6bc6e;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23c9a03d;stop-opacity:1' /%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='30%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffffff;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%23e6bc6e;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23gold)'/%3E%3Ccircle cx='50' cy='40' r='35' fill='url(%23glow)' opacity='0.5'/%3E%3Cpath d='M35 45 L35 35 Q35 20 50 20 Q65 20 65 35 L65 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M30 45 L30 65 Q30 70 35 70 L65 70 Q70 70 70 65 L70 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M45 45 L45 70 L55 70 L55 45 Z' fill='%23c9a03d'/%3E%3Ctext x='50' y='92' font-size='12' text-anchor='middle' fill='white' font-family='Amiri, Arial' font-weight='bold' opacity='0.95'%3Eالله أكبر%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', 'Amiri', serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+        :root {
+            --bg-primary: #fffef7;
+            --bg-secondary: #fff9e6;
+            --card-bg: #ffffff;
+            --text-primary: #2c2b28;
+            --text-secondary: #5e5b55;
+            --accent-gold: #c9a03d;
+            --accent-gold-light: #f5e6c8;
+            --accent-gold-dark: #a67c1e;
+            --border-light: #f0e2c5;
+            --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            --nav-bg: rgba(255, 254, 247, 0.9);
+        }
+        body.dark {
+            --bg-primary: #1e1b16;
+            --bg-secondary: #2a261f;
+            --card-bg: #2c2820;
+            --text-primary: #f3efdf;
+            --text-secondary: #cfc8b6;
+            --accent-gold: #e6bc6e;
+            --accent-gold-light: #4a3e2c;
+            --accent-gold-dark: #c9a03d;
+            --border-light: #4a4238;
+            --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+            --nav-bg: rgba(30, 27, 22, 0.95);
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+            margin-bottom: 2rem; padding: 0.8rem 1.5rem;
+            background: var(--nav-bg); backdrop-filter: blur(10px);
+            border-radius: 60px; box-shadow: var(--shadow); border: 1px solid var(--border-light);
+        }
+        .logo {
+            font-family: 'Reem Kufi', sans-serif; font-size: 2rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold-dark), var(--accent-gold));
+            background-clip: text; -webkit-background-clip: text; color: transparent;
+        }
+        .tawheed-phrase {
+            font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: bold;
+            background: var(--accent-gold-light); padding: 0.2rem 1rem; border-radius: 40px;
+            color: var(--accent-gold-dark);
+        }
+        .theme-switch {
+            background: var(--accent-gold-light); border: none; width: 45px; height: 45px;
+            border-radius: 50%; cursor: pointer; font-size: 1.4rem; color: var(--accent-gold);
+        }
+        .detail-card {
+            background: var(--card-bg); border-radius: 48px; padding: 2rem;
+            box-shadow: var(--shadow); border: 1px solid var(--border-light);
+        }
+        .sahabi-title {
+            font-size: 2rem; color: var(--accent-gold); font-family: 'Reem Kufi';
+            border-right: 4px solid var(--accent-gold); padding-right: 1rem;
+            margin-bottom: 1rem;
+        }
+        .section {
+            margin-top: 1.5rem;
+        }
+        .section h3 {
+            color: var(--accent-gold-dark); margin-bottom: 0.8rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .events-list {
+            list-style: none; padding-right: 1rem;
+        }
+        .events-list li {
+            margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.6rem;
+        }
+        .events-list i {
+            color: var(--accent-gold);
+        }
+        .back-link {
+            display: inline-block; margin-top: 1.5rem; color: var(--accent-gold);
+            text-decoration: none;
+        }
+        .footer {
+            text-align: center; margin-top: 2rem; padding-top: 1rem;
+            border-top: 1px solid var(--border-light); font-size: 0.8rem;
+        }
+        .info-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 0.5rem;
+        }
+        .info-item {
+            background: var(--bg-secondary); padding: 0.5rem 0.8rem; border-radius: 16px;
+        }
+        .info-label {
+            font-weight: bold; color: var(--accent-gold-dark); margin-left: 0.5rem;
+        }
+        @media (max-width: 700px) {
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">تَوْحِيد</div>
+        <div class="tawheed-phrase">لَا إِلٰهَ إِلَّا اللَّهُ</div>
+        <button class="theme-switch" id="themeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <div class="detail-card" id="detailContent">
+        <div style="text-align: center;">جاري تحميل معلومات الصحابي...</div>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="sahaba.html" class="back-link"><i class="fas fa-arrow-right"></i> العودة إلى قائمة الصحابة</a>
+    </div>
+    <div class="footer">
+        <i class="fas fa-mosque"></i> رضي الله عنهم وأرضاهم – بناءً على مصادر موثوقة
+    </div>
+</div>
+
+<script>
+    // قاعدة بيانات تفصيلية لكل صحابي
+    const detailsData = {
+        1: {
+            fullName: "عبد الله بن عثمان بن عامر بن عمرو بن كعب بن سعد بن تيم بن مرة بن كعب بن لؤي بن غالب بن فهر بن مالك بن النضر بن كنانة",
+            nickname: "الصديق، العتيق، صاحب الغار",
+            birth: "50 ق.هـ (573م) - مكة المكرمة[reference:0]",
+            death: "22 جمادى الآخرة 13هـ (22 أغسطس 634م) - المدينة المنورة[reference:1]",
+            nameMeaning: "عُرف بالصدّيق لكثرة تصديقه النبي ﷺ وخصوصاً في حادثة الإسراء والمعراج، ولقب بالعتيق لجمال وجهه",
+            hadithCount: "روى 142 حديثاً، اتفق الشيخان على 6 منها، وانفرد البخاري بـ 11، ومسلم بـ 1[reference:2]",
+            origin: "ولد كافراً على دين قريش وأسلم في السنة الأولى من البعثة",
+            convertedBy: "تأثر بدعوة النبي ﷺ دون وسيط وأسلم مباشرة، وكان أول من أسلم من الرجال",
+            importantEvents: "هاجر مع النبي ﷺ (لما بلغ النبيَّ محمَّداً ...), شارك في جميع الغزوات[reference:3][reference:4], جمع القرآن بعد وفاة النبي, تولى الخلافة فأخمد حروب الردة",
+            ghazwatCount: "شارك في جميع غزوات النبي ﷺ ولم يتخلف عن أي منها[reference:5][reference:6]",
+            contributions: "أول الخلفاء الراشدين، وحد الجزيرة العربية، جمع القرآن، حفظ الدين بعد وفاة النبي",
+            characteristics: "كان صوّاماً قواماً، زاهداً ورعاً، شديد التواضع، عُرف بحلمه ورفقه[reference:7]",
+            speciality: "اشتهر بالصدق والثبات والجود والكرم وإعتاق العبيد والصدقة",
+            otherNotes: "هو والد السيدة عائشة أم المؤمنين، وثاني اثنين في الغار مع النبي ﷺ"
+        },
+        2: {
+            fullName: "عمر بن الخطاب بن نفيل بن عبد العزى بن رباح بن عبد الله بن قرط بن رزاح بن عدي بن كعب",
+            nickname: "الفاروق، أمير المؤمنين",
+            birth: "40 ق.هـ (586-590م) - مكة المكرمة[reference:8]",
+            death: "26 ذو الحجة 23هـ (7 نوفمبر 644م)[reference:9]",
+            nameMeaning: "لقب بالفاروق لأنه فرَّق بين الحق والباطل بإسلامه",
+            hadithCount: "روى حوالي 537 حديثاً عن النبي ﷺ وكان شديد التثبت في الرواية",
+            origin: "كان من أشد أعداء الإسلام ثم أسلم بدعاء النبي ﷺ",
+            convertedBy: "أسلم على يد النبي ﷺ بعد أن قرأ أول سورة طه وخرج يطلب النبي",
+            importantEvents: "هاجر جهراً وعلناً, شهد المشاهد كلها بعد إسلامه, فتح القدس, سن التقويم الهجري",
+            ghazwatCount: "شهد جميع الغزوات بعد إسلامه وكان من قادة الجيوش[reference:10]",
+            contributions: "فتح الأمصار، وضع الدواوين، أسس بيت المال، وسّع المسجد الحرام والنبوي",
+            characteristics: "كان شديداً في الحق، قوي الإيمان، لا تأخذه في الله لومة لائم، عادل وحكيم",
+            speciality: "اشتهر بالعدل والشدة في الحق وكانت الشيطان يخاف منه",
+            otherNotes: "لقبه النبي ﷺ بالفاروق، وكان أحد كبار العلماء والمحدثين"
+        },
+        3: {
+            fullName: "عثمان بن عفان بن أبي العاص بن أمية بن عبد شمس بن عبد مناف بن قصي بن كلاب",
+            nickname: "ذو النورين، ذو الهجرتين",
+            birth: "47 ق.هـ (576م) - الطائف[reference:11]",
+            death: "12 ذي الحجة 35هـ (656م) - المدينة المنورة[reference:12]",
+            nameMeaning: "لقب بذي النورين لأنه تزوج ابنتي النبي ﷺ رقية وأم كلثوم",
+            hadithCount: "روى 146 حديثاً، انفرد له البخاري بـ 5 ومسلم بـ 8",
+            origin: "ولد كافراً وأسلم على يد أبي بكر الصديق",
+            convertedBy: "دعاه أبو بكر الصديق إلى الإسلام فأسلم",
+            importantEvents: "هاجر إلى الحبشة ثم إلى المدينة, جرى بينه وبين النبي المؤاخاة",
+            ghazwatCount: "تخلف عن غزوة بدر لمرض زوجته رقية، ثم شهد باقي الغزوات[reference:13][reference:14]",
+            contributions: "جمع القرآن الكريم في مصحف واحد, جهز جيش العسرة, توسعة المسجد النبوي",
+            characteristics: "كان حيياً شديد الحياء, جواداً كريماً يصرف ماله في وجوه الخير",
+            speciality: "اشتهر بكرمه وإنفاقه في سبيل الله وتثبيت القرآن في المصاحف",
+            otherNotes: "يُلقب أيضاً بجامع القرآن، وكان أحد كتاب الوحي"
+        },
+        4: {
+            fullName: "علي بن أبي طالب بن عبد المطلب بن هاشم بن عبد مناف بن قصي بن كلاب",
+            nickname: "أبو الحسن، المرتضى، حيدرة",
+            birth: "13 رجب 23 ق.هـ (17 مارس 599م) - مكة المكرمة[reference:15]",
+            death: "21 رمضان 40هـ (27 يناير 661م) - الكوفة[reference:16]",
+            nameMeaning: "سماه النبي ﷺ أبا تراب مرة، وعُرف بحيدرة لشجاعته في الحرب",
+            hadithCount: "روى 586 حديثاً، اتفق الشيخان على 20، وانفرد البخاري بـ 9، ومسلم بـ 15[reference:17]",
+            origin: "ولد مسلماً ولم يعبد الأصنام قط",
+            convertedBy: "نشأ في بيت النبي ﷺ وكان أول من أسلم من الصبيان",
+            importantEvents: "ليلة الهجرة نام في فراش النبي ﷺ, أخذ الراية في خيبر",
+            ghazwatCount: "شارك في جميع الغزوات وتخلف عن غزوة تبوك بأمر النبي ﷺ[reference:18]",
+            contributions: "رابع الخلفاء الراشدين، قاضي الصحابة، ترك ثروة من العلوم والفقه",
+            characteristics: "كان أشجع الناس وأقواهم، بارع في الفتوى والحكم، خطيب مفوَّه",
+            speciality: "اشتهر بالفصاحة والعلم والشجاعة والإخاء لنبيه ﷺ",
+            otherNotes: "يُعد باب مدينة علم النبي ﷺ كما قال ﷺ: 'أنا مدينة العلم وعلي بابها'"
+        },
+        5: {
+            fullName: "طلحة بن عبيد الله بن عثمان بن عمرو بن كعب بن سعد بن تيم بن مرة بن كعب",
+            nickname: "طلحة الخير، طلحة الفياض، طلحة الجود",
+            birth: "28 ق.هـ (594م) - مكة المكرمة[reference:19]",
+            death: "36هـ (656م) - البصرة[reference:20]",
+            nameMeaning: "سماه النبي ﷺ طلحة الخير وطلحة الفياض لكرمه وجوده",
+            hadithCount: "له 38 حديثاً في كتب السنة, اتفق الشيخان على 3 منها",
+            origin: "ولد كافراً وأسلم بعد بعثة النبي ﷺ",
+            convertedBy: "أسلم على يد أبي بكر الصديق مع عبد الرحمن بن عوف والزبير بن العوام",
+            importantEvents: "تاجر ثري جداً, أكثر الصحابة تصدقاً بماله, كان من البدريين",
+            ghazwatCount: "شهد المشاهد كلها مع النبي ﷺ",
+            contributions: "أحد العشرة المبشرين، أصيب في غزوة أحد بأكثر من 70 جراحاً فدافع عنه النبي ﷺ",
+            characteristics: "كان مليئاً بالشجاعة والجود، تاجراً ثرياً، رمى بسهمه عن النبي ﷺ حتى تشلح يده",
+            speciality: "اشتهر بالجود والكرم والغنى الشاكر والثبات في الميدان",
+            otherNotes: "دعا له النبي ﷺ بالثبات، وشهد له بالشهادة يوم أحد يوم قال: 'طلحة شهيد يمشي على الأرض'"
+        },
+        6: {
+            fullName: "الزبير بن العوام بن خويلد بن أسد بن عبد العزى بن قصي بن كلاب",
+            nickname: "حواري رسول الله، أول من سل سيفه في الإسلام",
+            birth: "28 ق.هـ (594م) - مكة المكرمة[reference:21]",
+            death: "36هـ (656م) - البصرة[reference:22]",
+            nameMeaning: "لقب بالحواري لأن النبي قال: 'إن لكل نبي حواريًا وحواريي الزبير'",
+            hadithCount: "روى 40 حديثاً في كتب السنة, له في الصحيحين 10 أحاديث",
+            origin: "ولد مسلماً وأبوه العوام كان من أشراف قريش",
+            convertedBy: "أسلم وهو ابن 15 سنة على يد النبي ﷺ[reference:23]",
+            importantEvents: "هاجر إلى المدينة بعد أن قاطعته قريش, شهد بدراً والمشاهد",
+            ghazwatCount: "كان قائد فرسانه في غزوة بدر والخندق",
+            contributions: "كان أحد كبار الأغنياء والفرسان, أول من سل سيفه في الإسلام, شارك في فتح مصر",
+            characteristics: "كان طويل القامة، أشقر، مقوساً بين المنكبين، شديد البأس والفراسة",
+            speciality: "اشتهر بقوة البأس والحنكة الحربية والفروسية والشجاعة المفرطة",
+            otherNotes: "ابن عمة النبي ﷺ صفية بنت عبد المطلب, وابن أخي خديجة زوجة النبي"
+        },
+        7: {
+            fullName: "عبد الرحمن بن عوف بن عبد عوف بن عبد بن الحارث بن زهرة بن كلاب",
+            nickname: "الغني الشاكر، الصادق البار",
+            birth: "43 ق.هـ (581م) - مكة المكرمة[reference:24]",
+            death: "32هـ (653م) - المدينة المنورة[reference:25]",
+            nameMeaning: "كان اسمه في الجاهلية عبد عمرو، فسماه النبي ﷺ عبد الرحمن[reference:26]",
+            hadithCount: "روى 65 حديثاً, له في الصحيحين حديثان, وانفرد له البخاري بـ 5 أحاديث[reference:27][reference:28]",
+            origin: "ولد كافراً وكان أحد الدهاة الأثرياء",
+            convertedBy: "أسلم على يد أبي بكر الصديق قبل دخول النبي ﷺ دار الأرقم",
+            importantEvents: "شارك في بيعة العقبة الثانية، كان من أكبر تجار المدينة",
+            ghazwatCount: "شهد بدراً والمشاهد كلها وحارب بسيفه حتى كثرت جراحاته",
+            contributions: "أغنى الصحابة، أنفق نصف ماله في تجهيش الجيوش، ساهم في فتوحات كثيرة",
+            characteristics: "كان تاجراً ذكياً، بارّاً بوالديه، كريماً جواداً، كثير الصدقة والعبادة",
+            speciality: "اشتهر بالغنى الشاكر والجود والتجارة الحلال، أعطى ذات مرة 500 فرس و500 راحلة في سبيل الله",
+            otherNotes: "هو أحد الثمانية السابقين إلى الإسلام وأحد الستة أصحاب الشورى[reference:29]"
+        },
+        8: {
+            fullName: "سعد بن أبي وقاص مالك بن وهيب بن عبد مناف بن زهرة بن كلاب",
+            nickname: "سعد، باب الجنة، الذي استجاب الله دعوته",
+            birth: "23 ق.هـ (595م) تقريباً - مكة",
+            death: "55هـ (675م) - العقيق[reference:30]",
+            nameMeaning: "نسب إلى أبيه أبي وقاص، وعُرف بنجدة ورأي سديد",
+            hadithCount: "روى 271 حديثاً, اتفق الشيخان على 5 منها",
+            origin: "ولد كافراً وأسلم بعد رؤية منامية",
+            convertedBy: "أسلم بعد حلم أن الأرض تتسع لنوره فدخل على النبي ﷺ",
+            importantEvents: "أول من رمى بسهم في سبيل الله, قائد معركة القادسية, فاتح المدائن",
+            ghazwatCount: "شهد مع النبي ﷺ كل المشاهد وكان من الرماة المهرة",
+            contributions: "أحد العشرة، فاتح الفرس، أسس مدينة الكوفة, تولى إمارتها مدة",
+            characteristics: "كان طويلاً جسوراً، أرمى الناس في زمانه، له رأي في القيادة العسكرية",
+            speciality: "اشتهر بالقنص والرمي الحديدي والفروسية، مستجاب الدعوة",
+            otherNotes: "دعا له النبي ﷺ: 'اللهم سدد رميته وأجب دعوته'"
+        },
+        9: {
+            fullName: "سعيد بن زيد بن عمرو بن نفيل بن عبد العزى بن رباح بن قرط",
+            nickname: "أبو الأعور، أحد العشرة",
+            birth: "22 ق.هـ (593م) - مكة",
+            death: "50هـ (670م) - المدينة أو الكوفة",
+            nameMeaning: "نسبة إلى أبيه زيد، وكان أبوه من الحنفاء الموحدين قبل الإسلام",
+            hadithCount: "روى 48 حديثاً, اتفق الشيخان على 2 منها",
+            origin: "ولد على فطرة التوحيد أبوه لم يعبد الأصنام",
+            convertedBy: "دعاه أبو بكر الصديق إلى الإسلام فأسلم",
+            importantEvents: "شارك في فتوحات بلاد الشام، وأحد أعضاء الشورى في خلافة عثمان",
+            ghazwatCount: "شهد بدراً وما بعدها, وكان في مقدمة الجيوش الفاتحة للشام",
+            contributions: "من الفاتحين للشام، ولي الكوفة بعد سعد بن أبي وقاص، شهد له النبي ﷺ بالجنة",
+            characteristics: "كان تقياً زاهداً، قوي الحجة، منظم المال",
+            speciality: "اشتهر بالعدل والزهد والعبادة الغزيرة",
+            otherNotes: "أحد العشرة المبشرين، وهو ابن عم عمر بن الخطاب وزوج أخته"
+        },
+        10: {
+            fullName: "عامر بن عبد الله بن الجراح بن هلال بن أهيب بن ضبة بن الحارث بن فهر",
+            nickname: "أمين الأمة، أبو عبيدة",
+            birth: "40 ق.هـ (584م) - مكة",
+            death: "18هـ (639م) - طاعون عمواس بالأردن",
+            nameMeaning: "كنيته أبو عبيدة، لقبه النبي ﷺ بأمين الأمة لأنه كان أعظم الصحابة أمانة",
+            hadithCount: "روى 19 حديثاً, اتفق الشيخان على حديثين",
+            origin: "ولد كافراً وكان من كبار مكة",
+            convertedBy: "أسلم بعد حوار مع أبي بكر الصديق في اليوم الثاني من إسلامه",
+            importantEvents: "هاجر إلى الحبشة والمدينة, كان يحمل راية المهاجرين يوم بدر",
+            ghazwatCount: "شهد بدراً والمشاهد كلها وقاد حملات عديدة في بلاد الشام",
+            contributions: "قائد جيوش الشام ضد الروم, توفي بعد فتحها بالطاعون فترك عملاً كبيراً",
+            characteristics: "كان طويلاً أجعد الشعر، عظيم البطن، أصلع الهامة، شديد التواضع والورع",
+            speciality: "اشتهر بالأمانة والزهد والتفاني في خدمة الإسلام والمسلمين",
+            otherNotes: "عُزل عن الشورى لأنه لم يأت لكونه مشغولاً بجهاده في الشام"
+        },
+        11: {
+            fullName: "خالد بن الوليد بن المغيرة بن عبد الله بن عمرو بن مخزوم",
+            nickname: "سيف الله المسلول، سيف من سيوف الله",
+            birth: "30 ق.هـ (592م) - مكة",
+            death: "21هـ (642م) - حمص بحلب",
+            nameMeaning: "سماه النبي ﷺ سيف الله، وولده على الأغلب سمي بأبيه الوليد بن المغيرة",
+            hadithCount: "روى 33 حديثاً, اتفق الشيخان على حديثين",
+            origin: "ولد كافراً وكان أشجع قريش, أسلم بين مكة والمدينة في طريق الخندق",
+            convertedBy: "دعاه أخوه الوليد بن الوليد وغيره إلى الإسلام فأسلم",
+            importantEvents: "هزم الفرس في معارك عديدة, فتح الحيرة, شارك في اليمامة وقتل مسيلمة الكذاب",
+            ghazwatCount: "لم يحضر بدراً لكن حضر باقي الغزوات وجميع الفتوحات الكبرى",
+            contributions: "فتح العراق والشام, هزم الروم والفرس, سقط درعه فلم يقتل في معركة, لم يُهزم قط",
+            characteristics: "كان شديد البأس، قائداً عبقرياً، لم يُهزم في أي معركة خاضها",
+            speciality: "اشتهر بالعبقرية الحربية والشجاعة المفرطة وعدم الهزيمة وقوة القيادة",
+            otherNotes: "بشر النبي ﷺ خالداً وقال: 'خالد سيف من سيوف الله سله الله على الكفار'"
+        },
+        12: {
+            fullName: "بلال بن رباح الحبشي القرشي التيمي",
+            nickname: "مؤذن الرسول، سيد المؤذنين",
+            birth: "43 ق.هـ (580م) - مكة (عبداً لحارث بن كلدة)",
+            death: "20هـ (640م) - دمشق",
+            nameMeaning: "بلال: اسم أعجمي ربما محرفة عن 'بَلال' أي مرتوي من الماء",
+            hadithCount: "روى 12 حديثاً, اتفق الشيخان على 1 منها",
+            origin: "ولد كافراً وأسلم وعذب بقسوة لأجل دينه",
+            convertedBy: "دعاه أبو بكر الصديق إلى الإسلام واشتراه من سيده وأعتقه بعد إسلامه",
+            importantEvents: "أذن بأمر النبي ﷺ في مكة والمدينة, رفع الأذان في فتح مكة فوق الكعبة",
+            ghazwatCount: "شهد بدراً وأحداً والخندق والمشاهد كلها",
+            contributions: "كان صوتاً عذباً للدعوة الإسلامية ورمزاً للصبر والثبات, أصبح غنياً بعد تحريره",
+            characteristics: "كان أسود اللون نحيف الجسم عذب الصوت جهوري الثقة بالنفس",
+            speciality: "اشتهر بالصبر على التعذيب وعلو الصوت بالأذان والصدق والإخلاص",
+            otherNotes: "رفعه النبي ﷺ شأناً وأرثاه الفاروق عمر لما توفي بحمص"
+        }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = parseInt(urlParams.get('id'));
+    const details = detailsData[id];
+
+    if (details) {
+        const container = document.getElementById('detailContent');
+        container.innerHTML = `
+            <div class="sahabi-title">${id <= 4 ? ['أبو بكر الصديق', 'عمر بن الخطاب', 'عثمان بن عفان', 'علي بن أبي طالب'][id-1] : 
+                (id === 5 ? 'طلحة بن عبيد الله' : 
+                id === 6 ? 'الزبير بن العوام' :
+                id === 7 ? 'عبد الرحمن بن عوف' :
+                id === 8 ? 'سعد بن أبي وقاص' :
+                id === 9 ? 'سعيد بن زيد' :
+                id === 10 ? 'أبو عبيدة عامر بن الجراح' :
+                id === 11 ? 'خالد بن الوليد' : 'بلال بن رباح')}</div>
+            
+            <div class="section">
+                <h3><i class="fas fa-id-card"></i> الاسم والنسب</h3>
+                <div class="info-grid">
+                    <div class="info-item"><span class="info-label">الاسم الكامل:</span> ${details.fullName}</div>
+                    <div class="info-item"><span class="info-label">الكنية:</span> ${details.nickname}</div>
+                    <div class="info-item"><span class="info-label">الميلاد:</span> ${details.birth}</div>
+                    <div class="info-item"><span class="info-label">الوفاة:</span> ${details.death}</div>
+                    <div class="info-item"><span class="info-label">سبب التسمية:</span> ${details.nameMeaning}</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3><i class="fas fa-info-circle"></i> نبذة عنه</h3>
+                <p>${details.convertedBy ? `ولد ${details.origin?.includes('مسلماً') ? 'مسلماً' : 'كافراً'}، أسلم على يد ${details.convertedBy}، ${details.characteristics?.substring(0, 100) || ''}` : `صحابي جليل له مكانة عظيمة في الإسلام.`}</p>
+            </div>
+            
+            <div class="section">
+                <h3><i class="fas fa-star-of-life"></i> الخصائص والإنجازات</h3>
+                <div class="info-grid">
+                    <div class="info-item"><span class="info-label">عدد الأحاديث:</span> ${details.hadithCount}</div>
+                    <div class="info-item"><span class="info-label">عدد الغزوات:</span> ${details.ghazwatCount}</div>
+                    <div class="info-item"><span class="info-label">الانتماء:</span> ${id <= 4 ? 'الخلفاء الراشدون' : (id >= 5 && id <= 10 ? 'العشرة المبشرون' : 'الصحابة الكرام')}</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3><i class="fas fa-trophy"></i> ما اشتهر به</h3>
+                <p>${details.speciality}</p>
+            </div>
+            
+            <div class="section">
+                <h3><i class="fas fa-flag-checkered"></i> أهم مواقفه</h3>
+                <ul class="events-list">
+                    ${details.importantEvents.split(',').map(event => `<li><i class="fas fa-check-circle"></i> ${event.trim()}</li>`).join('')}
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3><i class="fas fa-chart-line"></i> كيف أفاد الأمة</h3>
+                <p>${details.contributions}</p>
+            </div>
+            
+            <div class="section">
+                <h3><i class="fas fa-gem"></i> خصائصه الفريدة</h3>
+                <p>${details.characteristics}</p>
+            </div>
+            
+            <div class="section">
+                <h3><i class="fas fa-hadith"></i> خاتمة</h3>
+                <p>رضي الله عنه وأرضاه، وجعل جنات الفردوس مثواه، ونفعنا بسيرته وعلمه. ${details.otherNotes || ''}</p>
+            </div>
+        `;
+    } else {
+        document.getElementById('detailContent').innerHTML = `<div style="text-align:center;">لم نتمكن من العثور على الصحابي المطلوب.</div>`;
+    }
+
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    if (localStorage.getItem('theme') === 'dark') { body.classList.add('dark'); themeToggle.innerHTML = '<i class="fas fa-sun"></i>'; }
+    themeToggle.addEventListener('click', () => {
+        if (body.classList.contains('dark')) {
+            body.classList.remove('dark'); localStorage.setItem('theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        } else {
+            body.classList.add('dark'); localStorage.setItem('theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+    });
+</script>
+</body>
+</html>

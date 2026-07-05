@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>محاكي يوم القيامة | توحيد</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f5e6c8;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23e6bc6e;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23c9a03d;stop-opacity:1' /%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='30%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffffff;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%23e6bc6e;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23gold)'/%3E%3Ccircle cx='50' cy='40' r='35' fill='url(%23glow)' opacity='0.5'/%3E%3Cpath d='M35 45 L35 35 Q35 20 50 20 Q65 20 65 35 L65 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M30 45 L30 65 Q30 70 35 70 L65 70 Q70 70 70 65 L70 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M45 45 L45 70 L55 70 L55 45 Z' fill='%23c9a03d'/%3E%3Ctext x='50' y='92' font-size='12' text-anchor='middle' fill='white' font-family='Amiri, Arial' font-weight='bold' opacity='0.95'%3Eالله أكبر%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Reem+Kufi:wght@400;600;700&amp;family=Tajawal:wght@300;400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', 'Amiri', serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 1rem;
+            min-height: 100vh;
+        }
+        :root {
+            --bg-primary: #fffef7;
+            --bg-secondary: #fff9e6;
+            --card-bg: #ffffff;
+            --text-primary: #2c2b28;
+            --text-secondary: #5e5b55;
+            --accent-gold: #c9a03d;
+            --accent-gold-light: #f5e6c8;
+            --accent-gold-dark: #a67c1e;
+            --border-light: #f0e2c5;
+            --shadow: 0 10px 25px -8px rgba(0,0,0,0.05);
+            --nav-bg: rgba(255, 254, 247, 0.9);
+        }
+        body.dark {
+            --bg-primary: #1e1b16;
+            --bg-secondary: #2a261f;
+            --card-bg: #2c2820;
+            --text-primary: #f3efdf;
+            --text-secondary: #cfc8b6;
+            --accent-gold: #e6bc6e;
+            --accent-gold-light: #4a3e2c;
+            --accent-gold-dark: #c9a03d;
+            --border-light: #4a4238;
+            --shadow: 0 10px 25px -8px rgba(0,0,0,0.2);
+            --nav-bg: rgba(30, 27, 22, 0.95);
+        }
+        .container { max-width: 950px; margin: 0 auto; }
+        .header {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+            margin-bottom: 2rem; padding: 0.6rem 1.2rem;
+            background: var(--nav-bg); backdrop-filter: blur(10px);
+            border-radius: 60px; box-shadow: var(--shadow); border: 1px solid var(--border-light);
+        }
+        .logo-area { display: flex; align-items: baseline; gap: 1rem; }
+        .logo {
+            font-family: 'Reem Kufi', sans-serif; font-size: 2rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold-dark), var(--accent-gold));
+            background-clip: text; -webkit-background-clip: text; color: transparent;
+        }
+        .tawheed-phrase {
+            font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: bold;
+            background: var(--accent-gold-light); padding: 0.2rem 1rem; border-radius: 40px;
+            color: var(--accent-gold-dark);
+        }
+        .header-actions {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+        .home-link {
+            background: var(--accent-gold-light);
+            border-radius: 40px;
+            padding: 0.4rem 1rem;
+            text-decoration: none;
+            color: var(--accent-gold-dark);
+            font-weight: bold;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .home-link:hover {
+            background: var(--accent-gold);
+            color: #1e1b16;
+        }
+        .theme-switch {
+            background: var(--accent-gold-light); border: none; width: 42px; height: 42px;
+            border-radius: 50%; cursor: pointer; font-size: 1.3rem; color: var(--accent-gold);
+        }
+        /* تنسيق البطاقات - زوايا ناعمة وإطار مناسب للصورة */
+        .stage-card {
+            margin-bottom: 2.8rem;
+            background: transparent;
+        }
+        .card-img {
+            width: 100%;
+            height: auto; /* الارتفاع يتكيف مع الصورة */
+            min-height: 280px;
+            max-height: 400px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            position: relative;
+            background: #1a150f;
+            border-radius: 24px; /* زوايا ناعمة جداً */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-img img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover; /* تغطي المساحة مع الحفاظ على الأبعاد، وتظهر الصورة كاملة تقريباً */
+            object-position: center;
+            display: block;
+            transition: transform 0.4s ease, filter 0.3s ease;
+            filter: brightness(0.98) contrast(1.02);
+            border-radius: 24px; /* نفس استدارة الحاوية */
+        }
+        /* عند المرور تكبير خفيف وتأثير ذهبي */
+        .stage-card:hover .card-img img {
+            transform: scale(1.02);
+            filter: brightness(1.02) contrast(1.05);
+        }
+        .stage-card:hover .card-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            box-shadow: inset 0 0 40px rgba(201, 160, 61, 0.25);
+            border-radius: 24px;
+            pointer-events: none;
+        }
+        .card-content {
+            padding: 0 0.3rem;
+        }
+        .stage-title {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: var(--accent-gold-dark);
+            border-right: 4px solid var(--accent-gold);
+            padding-right: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .stage-number {
+            background: var(--accent-gold);
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: white; font-weight: bold;
+        }
+        .stage-content { line-height: 1.8; font-size: 1.05rem; }
+        .stage-content p { margin-bottom: 0.8rem; }
+        .quran-ayah, .hadith-text {
+            background: var(--bg-secondary);
+            border-radius: 28px;
+            padding: 0.9rem 1.2rem;
+            margin: 1rem 0;
+            font-family: 'Amiri', serif;
+            border-right: 3px solid var(--accent-gold);
+        }
+        .ref-link {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-light);
+            font-size: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            .stage-title { font-size: 1.4rem; }
+            .card-img { min-height: 200px; max-height: 280px; }
+            .card-img img { max-height: 280px; }
+            .card-content { padding: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo">تَوْحِيد</div>
+            <div class="tawheed-phrase">لَا إِلٰهَ إِلَّا اللَّهُ</div>
+        </div>
+        <div class="header-actions">
+            <a href="index.html" class="home-link"><i class="fas fa-home"></i> الرئيسية</a>
+            <button class="theme-switch" id="themeToggle"><i class="fas fa-moon"></i></button>
+        </div>
+    </div>
+
+    <h1 style="text-align: center; color: var(--accent-gold);"><i class="fas fa-hourglass-end"></i> محاكاة يوم القيامة</h1>
+    <p style="text-align: center; margin-bottom: 1.8rem;">رحلة في أهوال ومراحل يوم القيامة، بين الكتاب والسنة.</p>
+
+    <!-- المرحلة 1 -->
+    <div class="stage-card">
+        <div class="card-img">
+            <img src="images/resurrection.jpg" alt="البعث والنشور" onerror="this.src='صور/نفخه.png'">
+        </div>
+        <div class="card-content">
+            <div class="stage-title"><span class="stage-number">1</span> البعث والنشور</div>
+            <div class="stage-content">
+                <p>بعد نفخة إسرافيل الأولى، يموت كل من في السماوات والأرض. ثم ينفخ فيه الثانية، فإذا هم قيام ينظرون، يخرجون من قبورهم حفاة عراة غرلاً، مشدودين إلى أرض المحشر في صعيد واحد، يوم كان مقداره خمسين ألف سنة.</p>
+                <div class="quran-ayah">﴿ يَوْمَ يَقُومُ النَّاسُ لِرَبِّ الْعَالَمِينَ ﴾ [المطففين: 6]</div>
+                <div class="quran-ayah">﴿ فَإِذَا هُم بِالسَّاهِرَةِ ﴾ [النازعات: 14]</div>
+                <div class="hadith-text">عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «... فيُبْعَثُونَ خَلْقًا جُدُدًا». (متفق عليه).</div>
+                <div class="ref-link">المصدر: الإسلام سؤال وجواب 220511</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- المرحلة 2 -->
+    <div class="stage-card">
+        <div class="card-img">
+            <img src="images/pond.jpg" alt="الحوض والشفاعة" onerror="this.src='صور/حوض.png'">
+        </div>
+        <div class="card-content">
+            <div class="stage-title"><span class="stage-number">2</span> الحوض والشفاعة</div>
+            <div class="stage-content">
+                <p>إذا طال وقوف الخلائق في أرض المحشر، رفع الله لنبيه ﷺ حوضه، ماؤه أشد بياضاً من اللبن، وأحلى من العسل، من شرب منه شربة لا يظمأ بعدها أبداً. ثم تكون الشفاعة العظمى، فيأتي الناس إلى النبي ﷺ فيسألونه أن يشفع لهم لربهم ليقضي بينهم، فيخر ساجداً ويحمد الله بمحامد يفتحها عليه، فيقال له: يا محمد ارفع رأسك وقل يُسمع، وسل تُعطَه، واشفع تُشفَّع.</p>
+                <div class="hadith-text">عن أنس رضي الله عنه قال: قال النبي ﷺ: «حَوْضِي مَسِيرَةُ شَهْرٍ، زَوَايَاهُ سَوَاءٌ، مَاؤُهُ أَبْيَضُ مِنَ الْوَرِقِ، وَرِيحُهُ أَطْيَبُ مِنَ الْمِسْكِ». (متفق عليه).</div>
+                <div class="hadith-text">عن أبي هريرة رضي الله عنه في حديث الشفاعة الطويل. (متفق عليه).</div>
+                <div class="ref-link">المصدر: الإسلام سؤال وجواب 220511</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- المرحلة 3 -->
+    <div class="stage-card">
+        <div class="card-img">
+            <img src="images/scales.jpg" alt="الحساب والميزان" onerror="this.src='صور/ميزان.png'">
+        </div>
+        <div class="card-content">
+            <div class="stage-title"><span class="stage-number">3</span> الحساب والميزان</div>
+            <div class="stage-content">
+                <p>بعد الشفاعة، يُعرض الناس للحساب، وتتطاير الصحف، فيأخذ أهل اليمين كتابهم بأيمانهم، وأهل الشمال كتبهم بشمالهم أو من وراء ظهورهم. ثم يوزن العمل في الميزان ذي الكفتين، وهو ميزان حقيقي لا يقدر قدره إلا الله، فمن ثقلت موازينه فهو المفلح، ومن خفت موازينه فهو الخاسر.</p>
+                <div class="quran-ayah">﴿ فَمَن ثَقُلَتْ مَوَازِينُهُ فَأُولَئِكَ هُمُ الْمُفْلِحُونَ * وَمَنْ خَفَّتْ مَوَازِينُهُ فَأُولَئِكَ الَّذِينَ خَسِرُوا أَنفُسَهُمْ فِي جَهَنَّمَ خَالِدُونَ ﴾ [المؤمنون: 102-103]</div>
+                <div class="hadith-text">عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «كَلِمَتَانِ حَبِيبَتَانِ إِلَى الرَّحْمَنِ، خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ». (رواه البخاري).</div>
+                <div class="ref-link">المصدر: إسلام أون لاين - حقيقة الميزان & الدرر السنية</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- المرحلة 4 -->
+    <div class="stage-card">
+        <div class="card-img">
+            <img src="images/bridge.jpg" alt="الصراط" onerror="this.src='صور/صراط مستقيم.png'">
+        </div>
+        <div class="card-content">
+            <div class="stage-title"><span class="stage-number">4</span> المرور على الصراط</div>
+            <div class="stage-content">
+                <p>بعد الميزان، يُضرب الصراط بين ظهراني جهنم، وهو جسر دقيق مزلق، عليه كلاليب وخطاطيف وحسك، يمر عليه الناس بقدر أعمالهم، فمنهم من يمر كالبرق، ومنهم كالريح، ومنهم كأجاويد الخيل، ومنهم يسعى، ومنهم يمشي، ومنهم يزحف زحفاً. والنبي ﷺ واقف على الصراط يدعو: "اللهم سلم سلم".</p>
+                <div class="quran-ayah">﴿ وَإِن مِّنكُمْ إِلَّا وَارِدُهَا ۚ كَانَ عَلَىٰ رَبِّكَ حَتْمًا مَّقْضِيًّا ﴾ [مريم: 71]</div>
+                <div class="hadith-text">عن أبي سعيد الخدري رضي الله عنه عن النبي ﷺ قال: «... ثُمَّ يُضْرَبُ الْجِسْرُ عَلَى جَهَنَّمَ...». (رواه البخاري ومسلم).</div>
+                <div class="ref-link">المصدر: الإسلام سؤال وجواب 249781 & الدرر السنية</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- المرحلة 5 -->
+    <div class="stage-card">
+        <div class="card-img">
+            <img src="images/jannah.jpg" alt="الجنة" onerror="this.src='صور/جنه و نار.png'">
+        </div>
+        <div class="card-content">
+            <div class="stage-title"><span class="stage-number">5</span> الجنة والنار</div>
+            <div class="stage-content">
+                <p>من نجا واجتاز الصراط دخل الجنة، وما من أحد إلا وله منزلان: منزل في الجنة ومنزل في النار. فإذا نجا المؤمن أري منزله في النار ثم بدل له منزلاً في الجنة. قال تعالى: ﴿ أُولَٰئِكَ لَهُمْ جَنَّاتُ عَدْنٍ تَجْرِي مِن تَحْتِهِمُ الْأَنْهَارُ يُحَلَّوْنَ فِيهَا مِنْ أَسَاوِرَ مِن ذَهَبٍ وَيَلْبَسُونَ ثِيَابًا خُضْرًا مِّن سُندُسٍ وَإِسْتَبْرَقٍ ﴾ [الكهف: 31].</p>
+                <div class="hadith-text">عن أبي هريرة رضي الله عنه أن النبي ﷺ قال: «ما في الجنة شجرة إلا وساقها من ذهب». (رواه الترمذي وصححه الألباني).</div>
+                <div class="hadith-text">عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «ناركم هذه جزء من سبعين جزءاً من نار جهنم». (متفق عليه).</div>
+                <div class="ref-link">المصدر: الشبكة الإسلامية - فتوى 107812 & شبكة صيد الفوائد</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <i class="fas fa-mosque"></i> اللهم إنا نسألك الجنة وما قرب إليها من قول وعمل، ونعوذ بك من النار وما قرب إليها من قول وعمل.
+    </div>
+</div>
+
+<script>
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    if (localStorage.getItem('theme') === 'dark') { body.classList.add('dark'); themeToggle.innerHTML = '<i class="fas fa-sun"></i>'; }
+    themeToggle.addEventListener('click', () => {
+        if (body.classList.contains('dark')) {
+            body.classList.remove('dark'); localStorage.setItem('theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        } else {
+            body.classList.add('dark'); localStorage.setItem('theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+    });
+</script>
+</body>
+</html>

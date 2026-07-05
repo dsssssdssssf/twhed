@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>بوصلة القبلة الدقيقة | توحيد</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f5e6c8;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23e6bc6e;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23c9a03d;stop-opacity:1' /%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='30%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffffff;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%23e6bc6e;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23gold)'/%3E%3Ccircle cx='50' cy='40' r='35' fill='url(%23glow)' opacity='0.5'/%3E%3Cpath d='M35 45 L35 35 Q35 20 50 20 Q65 20 65 35 L65 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M30 45 L30 65 Q30 70 35 70 L65 70 Q70 70 70 65 L70 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M45 45 L45 70 L55 70 L55 45 Z' fill='%23c9a03d'/%3E%3Ctext x='50' y='92' font-size='12' text-anchor='middle' fill='white' font-family='Amiri, Arial' font-weight='bold' opacity='0.95'%3Eالله أكبر%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Amiri', serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 1rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        :root {
+            --bg-primary: #fffef7;
+            --bg-secondary: #fff9e6;
+            --card-bg: #ffffff;
+            --text-primary: #2c2b28;
+            --text-secondary: #5e5b55;
+            --accent-gold: #c9a03d;
+            --accent-gold-light: #f5e6c8;
+            --accent-gold-dark: #a67c1e;
+            --border-light: #f0e2c5;
+            --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            --nav-bg: rgba(255, 254, 247, 0.9);
+            --needle-red: #e74c3c;
+            --needle-green: #2ecc71;
+            --compass-bg: #2a241e;
+        }
+
+        body.dark {
+            --bg-primary: #1e1b16;
+            --bg-secondary: #2a261f;
+            --card-bg: #2c2820;
+            --text-primary: #f3efdf;
+            --text-secondary: #cfc8b6;
+            --accent-gold: #e6bc6e;
+            --accent-gold-light: #4a3e2c;
+            --accent-gold-dark: #c9a03d;
+            --border-light: #4a4238;
+            --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+            --nav-bg: rgba(30, 27, 22, 0.95);
+            --compass-bg: #18140f;
+        }
+
+        .container {
+            max-width: 550px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding: 0.6rem 1.2rem;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold-dark), var(--accent-gold));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .tawheed-phrase {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: var(--accent-gold-light);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            color: var(--accent-gold-dark);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.7rem;
+            align-items: center;
+        }
+
+        .back-home-top {
+            background: var(--accent-gold-light);
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            color: var(--accent-gold-dark);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: transform 0.1s;
+        }
+        .back-home-top:active {
+            transform: scale(0.96);
+        }
+        .back-home-top i {
+            font-size: 0.9rem;
+        }
+
+        .theme-switch {
+            background: var(--accent-gold-light);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* منطقة البوصلة */
+        .compass-wrapper {
+            position: relative;
+            margin: 0.5rem auto;
+            width: 280px;
+            height: 280px;
+        }
+
+        .compass-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+            border-radius: 50%;
+            box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.08), var(--shadow);
+        }
+
+        .info-panel {
+            background: var(--card-bg);
+            border-radius: 36px;
+            padding: 1.2rem;
+            border: 1px solid var(--border-light);
+            text-align: center;
+            margin-top: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.7rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            background: var(--accent-gold-light);
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: var(--accent-gold-dark);
+        }
+
+        .angle-big {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            margin: 0.2rem 0;
+            font-family: monospace;
+        }
+
+        .status-badge {
+            border-radius: 60px;
+            padding: 0.6rem;
+            font-size: 0.9rem;
+            margin: 0.7rem 0;
+            background: rgba(231, 76, 60, 0.1);
+            color: #ff9999;
+            border: 1px solid rgba(231, 76, 60, 0.2);
+            transition: all 0.2s;
+        }
+
+        .permission-btn {
+            background: var(--accent-gold);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0.3rem;
+            color: #1e1b16;
+            transition: transform 0.1s;
+        }
+
+        .permission-btn:active {
+            transform: scale(0.96);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 550px) {
+            .compass-wrapper {
+                width: 240px;
+                height: 240px;
+            }
+            .back-home-top {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo">تَوْحِيد</div>
+            <div class="tawheed-phrase">لَا إِلٰهَ إِلَّا اللَّهُ</div>
+        </div>
+        <div class="header-actions">
+            <!-- زر الرجوع النصي كما كان سابقاً ولكن في الأعلى -->
+            <a href="index.html" class="back-home-top"><i class="fas fa-home"></i> العودة للرئيسية</a>
+            <button class="theme-switch" id="themeToggle"><i class="fas fa-moon"></i></button>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 0.5rem;">
+        <h1 style="color: var(--accent-gold);"><i class="fas fa-compass"></i> بوصلة القبلة الدقيقة</h1>
+        <p>أدر هاتفك حتى تتطابق الإبرة <span style="color:#2ecc71">الخضراء</span> (القبلة) مع الإبرة <span style="color:#e74c3c">الحمراء</span> (اتجاهك)</p>
+    </div>
+
+    <div class="compass-wrapper">
+        <div class="compass-container">
+            <canvas id="qiblaCanvas" width="600" height="600"></canvas>
+        </div>
+    </div>
+
+    <div class="info-panel">
+        <div class="info-row">
+            <span class="badge"><i class="fas fa-location-dot"></i> <span id="locationStatus">جاري تحديد الموقع...</span></span>
+            <span class="badge"><i class="fas fa-magnet"></i> الانحراف المغناطيسي: <span id="declValue">---</span>°</span>
+        </div>
+        <div class="info-row">
+            <span class="badge"><i class="fas fa-arrow-up"></i> اتجاه قبلة مكة:</span>
+            <span class="angle-big" id="qiblaAngleDisplay">--</span>
+        </div>
+        <div class="info-row">
+            <span class="badge"><i class="fas fa-phone-alt"></i> اتجاه هاتفك (مغناطيسي): <span id="deviceHeading">---</span>°</span>
+            <span class="badge"><i class="fas fa-arrow-right"></i> الفرق: <span id="diffAngle">---</span>°</span>
+        </div>
+        <div id="statusMsg" class="status-badge">⚠️ اضغط "تفعيل البوصلة" لبدء الاستشعار</div>
+        <div style="display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap;">
+            <button id="requestBtn" class="permission-btn"><i class="fas fa-satellite-dish"></i> تفعيل البوصلة</button>
+            <button id="recalibrateBtn" class="permission-btn"><i class="fas fa-sync-alt"></i> إعادة معايرة</button>
+        </div>
+        <!-- تم إزالة الرابط السفلي نهائياً -->
+    </div>
+    <div class="footer">
+        <i class="fas fa-info-circle"></i> دقة عالية: تستخدم صيغة حساب القبلة الملاحية + بيانات الانحراف المغناطيسي الفعلية. قم بتدوير الهاتف ببطء حتى يصبح الفرق صفر.
+    </div>
+</div>
+
+<script>
+    // ------------------- الحسابات الرياضية الدقيقة -------------------
+    const KAABA_LAT = 21.4225;
+    const KAABA_LON = 39.8262;
+
+    function computeTrueQiblaBearing(lat1Deg, lon1Deg) {
+        const lat1 = lat1Deg * Math.PI / 180;
+        const lon1 = lon1Deg * Math.PI / 180;
+        const lat2 = KAABA_LAT * Math.PI / 180;
+        const lon2 = KAABA_LON * Math.PI / 180;
+        
+        const deltaLon = lon2 - lon1;
+        const y = Math.sin(deltaLon) * Math.cos(lat2);
+        const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(deltaLon);
+        let bearing = Math.atan2(y, x) * 180 / Math.PI;
+        bearing = (bearing + 360) % 360;
+        return bearing;
+    }
+
+    async function fetchMagneticDeclination(lat, lon) {
+        try {
+            const url = `https://api.magnetic-declination.com//get-declination?lat=${lat}&lon=${lon}`;
+            const response = await fetch(url, { mode: 'cors' });
+            if (response.ok) {
+                const data = await response.json();
+                if (data && typeof data.declination === 'number') return data.declination;
+            }
+            return 0;
+        } catch (err) {
+            console.error("خطأ في طلب الانحراف المغناطيسي:", err);
+            return 0;
+        }
+    }
+
+    let canvas = document.getElementById('qiblaCanvas');
+    let ctx = canvas.getContext('2d');
+    let width, height, centerX, centerY, radius;
+    
+    let trueQibla = null;
+    let magneticDeclination = 0;
+    let currentMagneticHeading = null;
+    let isCompassActive = false;
+    let animationId = null;
+    let lastVibrationTime = 0;
+    
+    const locationSpan = document.getElementById('locationStatus');
+    const deviceHeadingSpan = document.getElementById('deviceHeading');
+    const diffAngleSpan = document.getElementById('diffAngle');
+    const qiblaAngleDisplaySpan = document.getElementById('qiblaAngleDisplay');
+    const declValueSpan = document.getElementById('declValue');
+    const statusMsgDiv = document.getElementById('statusMsg');
+    const requestBtn = document.getElementById('requestBtn');
+    const recalibrateBtn = document.getElementById('recalibrateBtn');
+    
+    let currentLat = null, currentLon = null;
+    
+    function drawCompass() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, 2 * Math.PI);
+        ctx.fillStyle = document.body.classList.contains('dark') ? "#1f1b16" : "#fef7e0";
+        ctx.fill();
+        ctx.strokeStyle = "var(--accent-gold)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        
+        for (let i = 0; i < 360; i += 5) {
+            ctx.beginPath();
+            let length = (i % 30 === 0) ? 15 : 7;
+            ctx.moveTo(0, -radius + 8);
+            ctx.lineTo(0, -radius + 8 + length);
+            ctx.strokeStyle = (i % 30 === 0) ? "var(--accent-gold)" : "rgba(200, 170, 100, 0.5)";
+            ctx.lineWidth = (i % 30 === 0) ? 2 : 1;
+            ctx.stroke();
+            ctx.rotate(5 * Math.PI / 180);
+        }
+        
+        ctx.font = `bold ${Math.max(18, radius * 0.08)}px 'Reem Kufi'`;
+        ctx.fillStyle = "var(--accent-gold)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("N", 0, -radius + 22);
+        ctx.fillText("S", 0, radius - 22);
+        ctx.fillText("E", radius - 22, 0);
+        ctx.fillText("W", -radius + 22, 0);
+        
+        ctx.beginPath();
+        ctx.moveTo(0, -radius + 35);
+        ctx.lineTo(4, -radius + 25);
+        ctx.lineTo(-4, -radius + 25);
+        ctx.fillStyle = "#aaa";
+        ctx.fill();
+        
+        if (currentMagneticHeading !== null && isCompassActive) {
+            const userRad = (currentMagneticHeading * Math.PI / 180);
+            const needleLength = radius - 28;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.sin(userRad) * 10, -Math.cos(userRad) * 10);
+            ctx.lineTo(Math.sin(userRad) * needleLength, -Math.cos(userRad) * needleLength);
+            ctx.lineTo(Math.sin(userRad) * 4, -Math.cos(userRad) * (needleLength - 12));
+            ctx.fillStyle = "#e74c3c";
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(0, 0, 14, 0, 2 * Math.PI);
+            ctx.fillStyle = "#2c3e50";
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(0, 0, 6, 0, 2 * Math.PI);
+            ctx.fillStyle = "var(--accent-gold)";
+            ctx.fill();
+        }
+        
+        if (trueQibla !== null && isCompassActive && !isNaN(trueQibla)) {
+            let qiblaMagnetic = (trueQibla - magneticDeclination + 360) % 360;
+            const qiblaRad = (qiblaMagnetic * Math.PI / 180);
+            const needleLen = radius - 22;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.sin(qiblaRad) * 8, -Math.cos(qiblaRad) * 8);
+            ctx.lineTo(Math.sin(qiblaRad) * needleLen, -Math.cos(qiblaRad) * needleLen);
+            ctx.lineTo(Math.sin(qiblaRad) * 5, -Math.cos(qiblaRad) * (needleLen - 12));
+            ctx.fillStyle = "#2ecc71";
+            ctx.fill();
+        }
+        
+        ctx.beginPath();
+        ctx.arc(0, 0, 8, 0, 2 * Math.PI);
+        ctx.fillStyle = "#d4af37";
+        ctx.fill();
+        
+        ctx.restore();
+    }
+    
+    function updateUIDifferenceAndVibration() {
+        if (!isCompassActive || trueQibla === null || currentMagneticHeading === null) {
+            diffAngleSpan.innerText = "---";
+            return;
+        }
+        let qiblaMagnetic = (trueQibla - magneticDeclination + 360) % 360;
+        let diffRaw = qiblaMagnetic - currentMagneticHeading;
+        let diff = (diffRaw + 540) % 360 - 180;
+        let absDiff = Math.abs(diff);
+        diffAngleSpan.innerText = `${absDiff.toFixed(0)}°`;
+        
+        if (absDiff <= 4) {
+            statusMsgDiv.innerHTML = '✅ القبلة صحيحة ✅<br><span style="font-size:0.8rem;">الإبرة الخضراء تطابق الحمراء</span>';
+            statusMsgDiv.style.background = "rgba(46, 204, 113, 0.2)";
+            statusMsgDiv.style.color = "#2ecc71";
+            const now = Date.now();
+            if (navigator.vibrate && (now - lastVibrationTime) > 1800 && absDiff <= 2) {
+                navigator.vibrate(80);
+                lastVibrationTime = now;
+            }
+        } else {
+            let directionText = diff > 0 ? '⬅️ يساراً' : '➡️ يميناً';
+            statusMsgDiv.innerHTML = `⚠️ أدر الهاتف ${directionText} (باقي ${absDiff}°)`;
+            statusMsgDiv.style.background = "rgba(231, 76, 60, 0.15)";
+            statusMsgDiv.style.color = "#ff9999";
+        }
+    }
+    
+    function renderAll() {
+        drawCompass();
+        updateUIDifferenceAndVibration();
+        if (currentMagneticHeading !== null && isCompassActive) {
+            deviceHeadingSpan.innerText = `${Math.round(currentMagneticHeading)}°`;
+        } else {
+            deviceHeadingSpan.innerText = "---";
+        }
+        if (trueQibla !== null) qiblaAngleDisplaySpan.innerText = `${trueQibla.toFixed(1)}°`;
+        if (magneticDeclination !== null) declValueSpan.innerText = `${magneticDeclination.toFixed(1)}°`;
+    }
+    
+    async function updateQiblaAndDeclination(lat, lon) {
+        trueQibla = computeTrueQiblaBearing(lat, lon);
+        const decl = await fetchMagneticDeclination(lat, lon);
+        magneticDeclination = decl;
+        renderAll();
+    }
+    
+    function requestLocationAndCalculate() {
+        return new Promise((resolve) => {
+            if (!navigator.geolocation) {
+                locationSpan.innerHTML = "❌ GPS غير مدعوم";
+                resolve(false);
+                return;
+            }
+            locationSpan.innerHTML = "📍 جاري الحصول على الموقع...";
+            navigator.geolocation.getCurrentPosition(async (position) => {
+                currentLat = position.coords.latitude;
+                currentLon = position.coords.longitude;
+                locationSpan.innerHTML = `${currentLat.toFixed(4)}°, ${currentLon.toFixed(4)}°`;
+                await updateQiblaAndDeclination(currentLat, currentLon);
+                resolve(true);
+            }, async () => {
+                locationSpan.innerHTML = "⚠️ استخدام إحداثيات مكة";
+                currentLat = 21.4225;
+                currentLon = 39.8262;
+                await updateQiblaAndDeclination(currentLat, currentLon);
+                resolve(false);
+            }, { enableHighAccuracy: true, timeout: 10000 });
+        });
+    }
+    
+    let orientationHandler = null;
+    function startCompassListener() {
+        if (window.DeviceOrientationEvent) {
+            if (orientationHandler) window.removeEventListener('deviceorientation', orientationHandler);
+            orientationHandler = (event) => {
+                let heading = null;
+                if (event.webkitCompassHeading !== undefined) heading = event.webkitCompassHeading;
+                else if (event.absolute === true && event.alpha !== null) heading = event.alpha;
+                else if (event.alpha !== null) heading = event.alpha;
+                if (heading !== null && !isNaN(heading)) {
+                    currentMagneticHeading = (360 - heading) % 360;
+                    if (currentMagneticHeading < 0) currentMagneticHeading += 360;
+                    renderAll();
+                }
+            };
+            window.addEventListener('deviceorientation', orientationHandler);
+            isCompassActive = true;
+            statusMsgDiv.innerHTML = "🧭 البوصلة مفعّلة، أدر هاتفك.";
+        } else {
+            statusMsgDiv.innerHTML = "⚠️ المستشعر غير مدعوم.";
+        }
+    }
+    
+    async function requestCompassPermission() {
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            try {
+                const perm = await DeviceOrientationEvent.requestPermission();
+                if (perm === 'granted') startCompassListener();
+                else statusMsgDiv.innerHTML = "❌ تم رفض البوصلة.";
+            } catch(e) { console.error(e); }
+        } else {
+            startCompassListener();
+        }
+    }
+    
+    async function fullActivation() {
+        statusMsgDiv.innerHTML = "⚙️ جاري التفعيل...";
+        await requestLocationAndCalculate();
+        await requestCompassPermission();
+        if (!isCompassActive && window.DeviceOrientationEvent) startCompassListener();
+        renderAll();
+        if (animationId) cancelAnimationFrame(animationId);
+        function animate() { renderAll(); animationId = requestAnimationFrame(animate); }
+        animate();
+    }
+    
+    async function recalibrate() {
+        statusMsgDiv.innerHTML = "🔄 إعادة معايرة...";
+        await requestLocationAndCalculate();
+        if (orientationHandler) window.removeEventListener('deviceorientation', orientationHandler);
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            try { if (await DeviceOrientationEvent.requestPermission() === 'granted') startCompassListener(); }
+            catch(e) { startCompassListener(); }
+        } else { startCompassListener(); }
+        renderAll();
+    }
+    
+    requestBtn.addEventListener('click', fullActivation);
+    recalibrateBtn.addEventListener('click', recalibrate);
+    
+    function resizeCanvas() {
+        const container = canvas.parentElement;
+        const size = container.clientWidth;
+        canvas.width = size * 2;
+        canvas.height = size * 2;
+        width = size * 2; height = size * 2;
+        centerX = width/2; centerY = height/2;
+        radius = (width/2) - 18;
+        renderAll();
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        const isDark = body.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        renderAll();
+    });
+    
+    requestLocationAndCalculate().then(() => {
+        renderAll();
+        statusMsgDiv.innerHTML = "📍 تم تحديد القبلة. اضغط 'تفعيل البوصلة'.";
+    });
+    
+    setInterval(() => { if (trueQibla && currentMagneticHeading) renderAll(); }, 100);
+</script>
+</body>
+</html>

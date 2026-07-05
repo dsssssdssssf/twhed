@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>موسوعة الصحابة | توحيد</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f5e6c8;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23e6bc6e;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23c9a03d;stop-opacity:1' /%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='30%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffffff;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%23e6bc6e;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23gold)'/%3E%3Ccircle cx='50' cy='40' r='35' fill='url(%23glow)' opacity='0.5'/%3E%3Cpath d='M35 45 L35 35 Q35 20 50 20 Q65 20 65 35 L65 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M30 45 L30 65 Q30 70 35 70 L65 70 Q70 70 70 65 L70 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M45 45 L45 70 L55 70 L55 45 Z' fill='%23c9a03d'/%3E%3Ctext x='50' y='92' font-size='12' text-anchor='middle' fill='white' font-family='Amiri, Arial' font-weight='bold' opacity='0.95'%3Eالله أكبر%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Reem+Kufi:wght@400;600;700&amp;family=Tajawal:wght@300;400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', 'Amiri', serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+        :root {
+            --bg-primary: #fffef7;
+            --bg-secondary: #fff9e6;
+            --card-bg: #ffffff;
+            --text-primary: #2c2b28;
+            --text-secondary: #5e5b55;
+            --accent-gold: #c9a03d;
+            --accent-gold-light: #f5e6c8;
+            --accent-gold-dark: #a67c1e;
+            --border-light: #f0e2c5;
+            --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            --nav-bg: rgba(255, 254, 247, 0.9);
+        }
+        body.dark {
+            --bg-primary: #1e1b16;
+            --bg-secondary: #2a261f;
+            --card-bg: #2c2820;
+            --text-primary: #f3efdf;
+            --text-secondary: #cfc8b6;
+            --accent-gold: #e6bc6e;
+            --accent-gold-light: #4a3e2c;
+            --accent-gold-dark: #c9a03d;
+            --border-light: #4a4238;
+            --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+            --nav-bg: rgba(30, 27, 22, 0.95);
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+            margin-bottom: 2rem; padding: 0.8rem 1.5rem;
+            background: var(--nav-bg); backdrop-filter: blur(10px);
+            border-radius: 60px; box-shadow: var(--shadow); border: 1px solid var(--border-light);
+        }
+        .logo-area { display: flex; align-items: baseline; gap: 1rem; }
+        .logo {
+            font-family: 'Reem Kufi', sans-serif; font-size: 2rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold-dark), var(--accent-gold));
+            background-clip: text; -webkit-background-clip: text; color: transparent;
+        }
+        .tawheed-phrase {
+            font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: bold;
+            background: var(--accent-gold-light); padding: 0.2rem 1rem; border-radius: 40px;
+            color: var(--accent-gold-dark);
+        }
+        .theme-switch {
+            background: var(--accent-gold-light); border: none; width: 45px; height: 45px;
+            border-radius: 50%; cursor: pointer; font-size: 1.4rem; color: var(--accent-gold);
+        }
+        .search-filter {
+            background: var(--card-bg); border-radius: 60px; padding: 0.8rem 1.5rem;
+            margin: 1rem 0; display: flex; flex-wrap: wrap; gap: 1rem;
+            justify-content: center; align-items: center;
+        }
+        .search-filter input {
+            background: var(--bg-secondary); border: 1px solid var(--border-light);
+            padding: 0.6rem 1rem; border-radius: 60px; font-family: 'Tajawal';
+            min-width: 200px; color: var(--text-primary);
+        }
+        .filter-buttons {
+            display: flex; gap: 0.5rem; flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: var(--accent-gold-light); border: none; padding: 0.5rem 1rem;
+            border-radius: 40px; cursor: pointer; font-weight: bold;
+            transition: 0.2s;
+        }
+        .filter-btn.active {
+            background: var(--accent-gold); color: white;
+        }
+        .sahaba-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem; margin: 2rem 0;
+        }
+        .sahabi-card {
+            background: var(--card-bg); border-radius: 28px; padding: 1.2rem;
+            box-shadow: var(--shadow); border: 1px solid var(--border-light);
+            transition: 0.2s; text-align: center;
+        }
+        .sahabi-card:hover { transform: translateY(-5px); background: var(--accent-gold-light); }
+        .sahabi-name {
+            font-size: 1.4rem; font-weight: bold; color: var(--accent-gold-dark);
+            font-family: 'Reem Kufi'; margin-bottom: 0.3rem;
+        }
+        .sahabi-category {
+            font-size: 0.8rem; color: var(--text-secondary);
+        }
+        .view-btn {
+            display: inline-block; margin-top: 0.8rem; background: var(--accent-gold);
+            padding: 0.4rem 1rem; border-radius: 40px; text-decoration: none;
+            color: #1e1b16; font-weight: bold; font-size: 0.85rem;
+        }
+        .back-home {
+            display: inline-block; margin-top: 1rem; color: var(--accent-gold);
+            text-decoration: none;
+        }
+        .footer {
+            text-align: center; margin-top: 2rem; padding-top: 1rem;
+            border-top: 1px solid var(--border-light); font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo">تَوْحِيد</div>
+            <div class="tawheed-phrase">لَا إِلٰهَ إِلَّا اللَّهُ</div>
+        </div>
+        <button class="theme-switch" id="themeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <h1 style="text-align: center; color: var(--accent-gold);"><i class="fas fa-users"></i> موسوعة الصحابة</h1>
+    <p style="text-align: center;">تعرف على سيرة الصحابة الكرام – رضي الله عنهم</p>
+
+    <div class="search-filter">
+        <input type="text" id="searchInput" placeholder="🔍 ابحث باسم صحابي...">
+        <div class="filter-buttons" id="filterButtons">
+            <button class="filter-btn active" data-cat="all">الكل</button>
+            <button class="filter-btn" data-cat="rashidun">الخلفاء الراشدون</button>
+            <button class="filter-btn" data-cat="ashara">العشرة المبشرون</button>
+            <button class="filter-btn" data-cat="others">بقية الصحابة</button>
+        </div>
+    </div>
+
+    <div id="sahabaGrid" class="sahaba-grid"></div>
+
+    <div style="text-align: center;">
+        <a href="index.html" class="back-home"><i class="fas fa-home"></i> العودة للرئيسية</a>
+    </div>
+    <div class="footer">
+        <i class="fas fa-mosque"></i> رضي الله عن الصحابة أجمعين – توثيق مبني على مصادر موثوقة
+    </div>
+</div>
+
+<script>
+    // قاعدة بيانات الصحابة الأساسية
+    const sahabaData = [
+        { id: 1, name: "أبو بكر الصديق", category: "rashidun", alsoIn: "ashara" },
+        { id: 2, name: "عمر بن الخطاب", category: "rashidun", alsoIn: "ashara" },
+        { id: 3, name: "عثمان بن عفان", category: "rashidun", alsoIn: "ashara" },
+        { id: 4, name: "علي بن أبي طالب", category: "rashidun", alsoIn: "ashara" },
+        { id: 5, name: "طلحة بن عبيد الله", category: "ashara" },
+        { id: 6, name: "الزبير بن العوام", category: "ashara" },
+        { id: 7, name: "عبد الرحمن بن عوف", category: "ashara" },
+        { id: 8, name: "سعد بن أبي وقاص", category: "ashara" },
+        { id: 9, name: "سعيد بن زيد", category: "ashara" },
+        { id: 10, name: "أبو عبيدة عامر بن الجراح", category: "ashara" },
+        { id: 11, name: "خالد بن الوليد", category: "others" },
+        { id: 12, name: "بلال بن رباح", category: "others" }
+    ];
+
+    let currentCategory = "all";
+    let searchTerm = "";
+
+    function renderSahaba() {
+        let filtered = sahabaData.filter(s => {
+            if (currentCategory !== "all") {
+                if (currentCategory === "rashidun" && s.category !== "rashidun") return false;
+                if (currentCategory === "ashara" && !s.alsoIn && s.category !== "ashara") return false;
+                if (currentCategory === "others" && s.category !== "others" && !s.alsoIn) return false;
+            }
+            if (searchTerm && !s.name.includes(searchTerm)) return false;
+            return true;
+        });
+        const grid = document.getElementById('sahabaGrid');
+        grid.innerHTML = filtered.map(s => `
+            <div class="sahabi-card">
+                <div class="sahabi-name">${s.name}</div>
+                <div class="sahabi-category">${s.category === 'rashidun' ? 'الخلفاء الراشدون' : (s.alsoIn ? 'العشرة المبشرون' : 'صحابي جليل')}</div>
+                <a href="sahabi.html?id=${s.id}" class="view-btn">عرض التفاصيل <i class="fas fa-arrow-left"></i></a>
+            </div>
+        `).join('');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchTerm = e.target.value;
+        renderSahaba();
+    });
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentCategory = btn.getAttribute('data-cat');
+            renderSahaba();
+        });
+    });
+    renderSahaba();
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    if (localStorage.getItem('theme') === 'dark') { body.classList.add('dark'); themeToggle.innerHTML = '<i class="fas fa-sun"></i>'; }
+    themeToggle.addEventListener('click', () => {
+        if (body.classList.contains('dark')) {
+            body.classList.remove('dark'); localStorage.setItem('theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        } else {
+            body.classList.add('dark'); localStorage.setItem('theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+    });
+</script>
+</body>
+</html>
